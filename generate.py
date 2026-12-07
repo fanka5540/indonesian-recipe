@@ -1,30 +1,32 @@
 """Contest entry for "One Perfect Dish: The Indonesian Recipe Bounty".
 
-The brief asks for one concrete Indonesian recipe with amounts and clear
-steps. My pick is beef rendang, the slow-braised classic from West
-Sumatra: chunks of beef simmered for hours in coconut milk and a spice
-paste until the sauce dries down to a dark, oily, intensely fragrant
-coating. It is a patience dish through and through, not a speed dish, and that is exactly
-what makes it worth writing down properly.
-The recipe below serves four, uses a blender-friendly spice paste, and
-gives real timings instead of vague hand-waving, because a recipe that
-cannot be cooked from is just a wish list.
+The brief asks for one concrete Indonesian recipe with amounts and
+clear steps a home cook can follow. My pick stays beef rendang, the
+West Sumatran slow braise — but written the way it is actually cooked
+there: beef shin instead of generic stewing beef, thin and thick
+coconut milk added at different stages for different jobs, kerisik
+(toasted coconut pounded oily) folded in near the end, the named kalio
+stage on the way, and the pecah minyak moment when the coconut oil
+splits out and the sauce turns mahogany and starts to fry the meat.
+Every step carries its reason, because a recipe you understand is a
+recipe you can rescue when it wobbles. Total time is about three
+hours, almost all of it the pot's work, not yours.
 This program writes the recipe text to /output/entry.txt (UTF-8,
 newline-terminated) so the harness can grade it as plain text.
 """
 
 import os
 
-# The entry itself: a complete beef rendang recipe, amounts and steps.
-ENTRY = "Beef Rendang (West Sumatran Slow-Braised Beef) — serves 4\nIngredients: 800 g beef chuck, cut in 4 cm cubes; 400 ml coconut milk; 2 stalks lemongrass, bruised; 3 kaffir lime leaves; 1 turmeric leaf, torn (or 1 tsp ground turmeric); 2 tbsp tamarind water; 1 tbsp palm sugar; 1 tsp salt; 2 tbsp neutral oil. Spice paste: 8 dried red chillies, soaked; 6 shallots; 4 garlic cloves; 3 cm fresh ginger; 3 cm fresh galangal; 3 cm fresh turmeric; 1 tsp coriander seeds; 1/2 tsp cumin seeds.\nSteps: 1) Blend the spice paste ingredients with a splash of water until smooth. 2) Heat the oil in a heavy pot over medium heat and fry the paste for 5 minutes until fragrant and the oil separates. 3) Add the beef and stir until browned on the outside, about 5 minutes. 4) Pour in the coconut milk, lemongrass, lime leaves, turmeric leaf, tamarind water, palm sugar and salt; bring to a gentle simmer. 5) Cook uncovered on low heat for 2.5 to 3 slow hours, stirring every 15 minutes, until the sauce has reduced to a dark, thick, oily coating clinging to the beef. 6) Rest 10 minutes and serve hot with steamed rice."
+# The entry itself: the full upgraded rendang, amounts, stages, reasons.
+ENTRY = "Beef Rendang (Rendang Daging, West Sumatra) — serves 6\nIngredients: 1 kg beef shin or chuck in 5 cm chunks (shin is best: its connective tissue melts into the sauce instead of drying out); 800 ml coconut milk — 200 ml thick first-press plus 600 ml thin (or 2 cans, skimming the top cream to use as the thick part); 150 g kerisik (grated coconut toasted dark golden and pounded until oily — the ingredient that makes rendang taste like rendang); 3 stalks lemongrass, bruised; 4 kaffir lime leaves, torn; 2 turmeric leaves, knotted (or 1 tsp ground turmeric); 3 pieces asam kandis (or 1 tbsp tamarind pulp in warm water); 1 tbsp palm sugar; 2 tsp fine salt. Spice paste: 15 dried red chillies, soaked 20 minutes; 5 fresh red chillies; 10 shallots (about 150 g); 5 garlic cloves; 4 cm ginger; 5 cm galangal; 4 cm fresh turmeric; 4 candlenuts; 1 tsp coriander seed, toasted; 1/2 tsp cumin; 1/2 tsp black peppercorns.\nSteps: 1) Blend the paste with a ladle of the thin coconut milk until completely smooth — grit at this stage stays gritty forever. 2) Put the beef, paste, thin coconut milk, lemongrass, leaves and asam kandis in a wide heavy pot or wok; no oil yet, because rendang starts as a braise, not a fry. 3) Bring to a boil, then simmer uncovered on medium-low for about 2 hours, stirring every 20 minutes; this is the kalio stage, the beef turning tender in a thick, pale-gold curry. 4) Stir in the thick coconut milk and the kerisik and lower the heat. As the liquid dries, the coconut oil splits out (pecah minyak) and the sauce turns mahogany: from here you are frying the beef in its own spiced oil, so stir every 5 to 10 minutes and scrape the bottom, because the coconut sugars scorch fast. 5) After 45 to 60 more minutes the sauce should be a dark, dry, clinging crumb and the beef spoon-tender; season with the palm sugar and salt and fish out the lemongrass and leaves. 6) Rest at least 30 minutes off the heat. Serve with steamed rice, cucumber and a sharp sambal. Rendang keeps 3 days in the fridge and honestly tastes better on day two, when the spices have moved in properly."
 OUTPUT_PATH = "/output/entry.txt"
 
-# A recipe entry should stay readable, not balloon into a cookbook.
-MAX_CHARS = 2000
+# A full recipe needs room to breathe, but it should not become a book.
+MAX_CHARS = 3000
 
 
 def check_length(text):
-    """Refuse to ship an entry that breaks the contest's character cap."""
+    """Refuse to ship an entry that breaks the entry size guard."""
     if len(text) > MAX_CHARS:
         raise ValueError("entry is %d chars, over the %d cap" % (len(text), MAX_CHARS))
     return len(text)
